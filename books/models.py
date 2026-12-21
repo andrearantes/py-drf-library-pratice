@@ -22,7 +22,7 @@ class Book(models.Model):
     )
 
     stock = models.PositiveIntegerField(
-        validators=[MinValueValidator(0)]
+        default=0
     )
 
     daily_fee = models.DecimalField(

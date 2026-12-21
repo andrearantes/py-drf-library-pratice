@@ -1,178 +1,58 @@
 # py-drf-library-pratice
 boas práticas utilizando drf em sistema para biblioteca 
-📚 Py DRF Library Practice 
+📚 Library Management API 
 
-API RESTful elaborado para gerenciamento de uma biblioteca, desenvolvida com Python, Django e Django REST Framework. 
+API RESTful feito para gerenciamento de biblioteca, desenvolvida com Django e Django REST Framework. 
 
-O projeto tem como finalidade praticar conceitos de desenvolvimento de APIs REST, autenticação JWT, controle de permissões, gerenciamento de empréstimos, operações de pagamentos e execução de tarefas assíncronas. 
+O projeto possibilita gerenciar livros, usuários, empréstimos e pagamentos, com autenticação JWT, controle de permissões, integração com Stripe, notificações via Telegram e processamento assíncrono com Celery. 
 
-🚀 Funcionalidades 
+🚀 Tecnologias empregadas 
 
-👤 Usuários 
+    Python 
 
-    Cadastro de usuários. 
+    Django 
 
-    Autenticação usando JWT (JSON Web Token). 
+    Django REST Framework 
 
-    Atualização e consulta aos próprios dados. 
+    Simple JWT 
 
-    Sistema de usuários baseado em e-mail, sem utilizar username. 
+    SQLite 
 
-    Controle de acesso apenas para usuários autenticados e administradores. 
+    PostgreSQL (suporte para configuração) 
 
-📖 Livros 
+    Celery 
 
-    Cadastro, consulta, atualização e exclusão de livros. 
+    Redis 
 
-    Gerenciamento de estoque. 
+    Stripe 
 
-    Informações sobre título, autor, país, tipo de capa e taxa diária. 
+    Telegram Bot API 
 
-    Permissão de leitura pública. 
+    drf-spectacular 
 
-    Operações de escrita restrita para administradores. 
+    django-filter 
 
-📚 Empréstimos 
+    python-dotenv 
 
-    Criação de empréstimos associados a usuários e livros. 
+🏗️ Arquitetura do projeto 
 
-    Controle automático de estoque na retirada e devolução. 
-
-    Consulta dos empréstimos do próprio usuário. 
-
-    Administradores podem consultar empréstimos de todos os usuários. 
-
-    Identificação de empréstimos ativos e atrasados. 
-
-    Filtros por usuário e situação do empréstimo. 
-
-    Controle de devolução de livros. 
-
-    Proteção contra empréstimos sem estoque disponível. 
-
-    Notificação de novos empréstimos via Telegram. 
-
-💳 Pagamentos 
-
-    Integração com Stripe Checkout. 
-
-    Criação de sessões de pagamento. 
-
-    Consulta de pagamentos. 
-
-    Controle de pagamentos pendentes e realizados. 
-
-    Suporte a pagamentos e multas. 
-
-    Confirmação do pagamento através da API do Stripe. 
-
-    Registro da data de pagamento. 
-
-    Notificação via Telegram após a confirmação. 
-
-⏰ Tarefas assíncronas 
-
-    Integração com Celery e Redis. 
-
-    Envio assíncrono de notificações. 
-
-    Verificação diária de empréstimos atrasados. 
-
-    Agendamento automático de tarefas utilizando Celery Beat. 
-
-📑 Documentação 
-
-    Documentação interativa com Swagger. 
-
-    Documentação alternativa com ReDoc. 
-
-    Geração automática do schema OpenAPI através do drf-spectacular. 
-
- 
-
-🛠️ Tecnologias empregadas 
-
-Tecnologia 
-	
-
-Finalidade 
-
-Python 
-	
-
-Linguagem principal 
-
-Django 
-	
-
-Framework backend 
-
-Django REST Framework 
-	
-
-Construção da API REST 
-
-Simple JWT 
-	
-
-Autenticação JWT 
-
-SQLite 
-	
-
-Banco de dados 
-
-django-filter 
-	
-
-Filtragem de resultados 
-
-drf-spectacular 
-	
-
-Documentação OpenAPI 
-
-Stripe 
-	
-
-Processamento de pagamentos 
-
-Celery 
-	
-
-Processamento de tarefas assíncronas 
-
-Redis 
-	
-
-Broker de mensagens 
-
-Telegram Bot API 
-	
-
-Envio de notificações 
-
-python-dotenv 
-	
-
-Gerenciamento de variáveis de ambiente 
-
- 
-
-📂 Estrutura do projeto 
+O projeto utiliza uma arquitetura modular, separando as responsabilidades por domínio. 
 
 text 
 
 py-drf-library-pratice/ 
 │ 
 ├── config/ 
+│   ├── __init__.py 
 │   ├── settings.py 
 │   ├── urls.py 
+│   ├── permissions.py 
 │   ├── celery.py 
 │   ├── asgi.py 
 │   └── wsgi.py 
 │ 
 ├── users/ 
+│   ├── migrations/ 
 │   ├── models.py 
 │   ├── serializers.py 
 │   ├── views.py 
@@ -181,202 +61,175 @@ py-drf-library-pratice/
 │   └── tests.py 
 │ 
 ├── books/ 
+│   ├── migrations/ 
 │   ├── models.py 
 │   ├── serializers.py 
 │   ├── views.py 
-│   ├── permissions.py 
 │   ├── urls.py 
 │   └── tests.py 
 │ 
 ├── borrowings/ 
+│   ├── migrations/ 
 │   ├── models.py 
 │   ├── serializers.py 
 │   ├── views.py 
+│   ├── services.py 
 │   ├── permissions.py 
 │   ├── tasks.py 
 │   ├── urls.py 
 │   └── tests.py 
 │ 
 ├── payments/ 
+│   ├── migrations/ 
 │   ├── models.py 
 │   ├── serializers.py 
 │   ├── views.py 
+│   ├── services.py 
 │   ├── permissions.py 
-│   └── urls.py 
-│ 
-├── library/ 
-│   └── ... 
+│   ├── urls.py 
+│   └── tests.py 
 │ 
 ├── manage.py 
 ├── requirements.txt 
 ├── .env 
+├── .env.example 
 ├── .gitignore 
 └── README.md 
  
 
- 
+📦 Aplicações 
 
-⚙️ Instalação e configuração 
+1. Users 
 
-1. Clone o repositório 
+Responsável pelo gerenciamento dos usuários. 
 
-bash 
+Funcionalidades: 
 
-git clone https://github.com/andrearantes/py-drf-library-pratice.git 
- 
-cd py-drf-library-pratice 
- 
+    Cadastro de usuários. 
 
-2. Crie um ambiente virtual 
+    Autenticação por e-mail e senha. 
 
-bash 
+    Autenticação JWT. 
 
-python -m venv venv 
- 
+    Consulta e atualização do perfil. 
 
-Ative o ambiente virtual: 
+    Controle de acesso entre administradores e usuários. 
 
-Windows: 
+2. Books 
 
-bash 
+Responsável pelo gerenciamento dos livros. 
 
-venv\Scripts\activate 
- 
+Funcionalidades: 
 
-Linux / macOS: 
+    Cadastro de livros. 
 
-bash 
+    Consulta de livros. 
 
-source venv/bin/activate 
- 
+    Atualização de informações. 
 
-3. Instale as dependências 
+    Exclusão de livros. 
 
-bash 
+    Controle de estoque. 
 
-pip install -r requirements.txt 
- 
+    Definição de valores diários de empréstimo. 
 
-4. Configure as variáveis de ambiente 
+3. Borrowings 
 
-Crie um arquivo .env na raiz do projeto: 
+Responsável pelo gerenciamento dos empréstimos. 
 
-env 
+Funcionalidades: 
 
-# Stripe 
-STRIPE_SECRET_KEY=sk_test_sua_chave 
-STRIPE_SUCCESS_URL=http://localhost:8000/payments/success/ 
-STRIPE_CANCEL_URL=http://localhost:8000/payments/cancel/ 
- 
-# Telegram 
-TELEGRAM_BOT_TOKEN=seu_token 
-TELEGRAM_CHAT_ID=seu_chat_id 
- 
-# Celery 
-CELERY_BROKER_URL=redis://localhost:6379/0 
- 
+    Criação de empréstimos. 
 
-Importante: Não compartilhe suas chaves secretas nem envie o arquivo .env para o GitHub. 
+    Controle automático de estoque. 
 
-5. Execute as migrações 
+    Devolução de livros. 
 
-bash 
+    Identificação de empréstimos ativos. 
 
-python manage.py makemigrations 
-python manage.py migrate 
- 
+    Identificação de empréstimos atrasados. 
 
-6. Crie um superusuário 
+    Filtros por usuário e situação do empréstimo. 
 
-bash 
+    Notificações assíncronas via Telegram. 
 
-python manage.py createsuperuser 
- 
+As regras de negócio são centralizadas em services.py, mantendo as views responsáveis pelo fluxo HTTP. 
 
-7. Execute o servidor 
+4. Payments 
 
-bash 
+Responsável pelo gerenciamento dos pagamentos. 
 
-python manage.py runserver 
- 
+Funcionalidades: 
 
-A API estará disponível em: 
+    Consulta de pagamentos. 
 
-text 
+    Criação de sessões de pagamento. 
 
-http://127.0.0.1:8000/ 
- 
+    Integração com Stripe Checkout. 
 
- 
+    Confirmação de pagamentos. 
 
-🔐 Autenticação JWT 
+    Registro da data de pagamento. 
 
-O projeto utiliza o Simple JWT para autenticação. 
+    Notificações de pagamento confirmado via Telegram. 
 
-Para obter os tokens, envie uma requisição: 
+As operações de negócio e a integração com Stripe são centralizadas em services.py. 
 
-POST /api/token/ 
+🔐 Autenticação 
 
-json 
+A API usa JWT através do pacote djangorestframework-simplejwt. 
 
-{ 
-    "email": "usuario@email.com", 
-    "password": "sua_senha" 
-} 
- 
-
-Resposta: 
-
-json 
-
-{ 
-    "refresh": "seu_refresh_token", 
-    "access": "seu_access_token" 
-} 
- 
-
-Para acessar endpoints protegidos, envie o token de acesso no cabeçalho: 
+Para obter um token: 
 
 http 
 
-Authorization: Bearer seu_access_token 
+POST /users/token/ 
  
 
-Renovação do token 
-
-POST /api/token/refresh/ 
+Exemplo: 
 
 json 
 
 { 
-    "refresh": "seu_refresh_token" 
+    "email": "user@example.com", 
+    "password": "12345678" 
 } 
  
 
-Verificação do token 
+Para acessar endpoints protegidos, envie o token: 
 
-POST /api/token/verify/ 
+http 
 
-json 
-
-{ 
-    "token": "seu_access_token" 
-} 
+Authorization: Bearer YOUR_ACCESS_TOKEN 
  
 
-Configurações: 
+📖 Documentação da API 
 
-    Access Token: 40 minutos. 
+A documentação é gerada usando drf-spectacular. 
 
-    Refresh Token: 3 dias. 
+Documentação 
+	
 
-    Rotação de Refresh Token habilitada. 
+Endpoint 
 
- 
+OpenAPI Schema 
+	
 
-📡 Endpoints da API 
+/api/schema/ 
 
-👤 Users 
+Swagger UI 
+	
+
+/api/docs/ 
+
+ReDoc 
+	
+
+/api/redoc/ 
+
+🔗 Endpoints principais 
+
+Users 
 
 Método 
 	
@@ -392,7 +245,7 @@ POST
 /users/ 
 	
 
-Cadastrar usuário 
+Cadastro 
 
 GET 
 	
@@ -416,7 +269,7 @@ PATCH
 /users/user/ 
 	
 
-Atualizar parcialmente o perfil 
+Atualização parcial 
 
 POST 
 	
@@ -424,7 +277,7 @@ POST
 /users/token/ 
 	
 
-Obter tokens JWT 
+Obter JWT 
 
 POST 
 	
@@ -432,9 +285,9 @@ POST
 /users/token/refresh/ 
 	
 
-Renovar token 
+Renovar JWT 
 
-📖 Books 
+Books 
 
 Método 
 	
@@ -482,7 +335,7 @@ PATCH
 /books/{id}/ 
 	
 
-Atualizar parcialmente 
+Atualização parcial 
 
 DELETE 
 	
@@ -492,13 +345,7 @@ DELETE
 
 Excluir livro 
 
-Permissões: 
-
-    Consultas: públicas. 
-
-    Criação, atualização e exclusão: somente administradores autenticados. 
-
-📚 Borrowings 
+Borrowings 
 
 Método 
 	
@@ -545,35 +392,13 @@ Filtros disponíveis:
 http 
 
 GET /borrowings/?is_active=true 
- 
-
-Retorna apenas empréstimos ativos. 
-
-http 
-
 GET /borrowings/?is_active=false 
- 
-
-Retorna empréstimos devolvidos. 
-
-Administradores também podem filtrar por usuário: 
-
-http 
-
 GET /borrowings/?user_id=1 
  
 
-Regras de acesso: 
+Administradores podem consultar empréstimos de outros usuários. 
 
-    Usuários visualizam somente seus próprios empréstimos. 
-
-    Administradores podem visualizar todos os empréstimos. 
-
-    Usuários podem devolver seus próprios livros. 
-
-    Administradores podem gerenciar empréstimos de outros usuários. 
-
-💳 Payments 
+Payments 
 
 Método 
 	
@@ -621,11 +446,9 @@ GET
 /payments/cancel/ 
 	
 
-Retorno de pagamento cancelado 
+Retorno de cancelamento 
 
-Para criar uma sessão de pagamento: 
-
-POST /payments/create-session/ 
+Exemplo de criação de sessão: 
 
 json 
 
@@ -634,189 +457,210 @@ json
 } 
  
 
-Resposta: 
+⚙️ Instalação e configuração 
 
-json 
+1. Clonar o repositório 
 
-{ 
-    "session_url": "https://checkout.stripe.com/...", 
-    "session_id": "cs_test_..." 
-} 
+bash 
+
+git clone https://github.com/andrearantes/py-drf-library-pratice.git 
+ 
+cd py-drf-library-pratice 
+
+2. Criar ambiente virtual 
+
+Windows: 
+
+bash 
+
+python -m venv venv 
  
 
-O usuário poderá acessar a URL retornada para realizar o pagamento através do Stripe Checkout. 
+Ativar: 
 
+bash 
+
+venv\Scripts\activate 
  
 
-🔔 Notificações com Telegram 
+Linux/macOS: 
 
-O projeto utiliza a API de bots do Telegram para enviar notificações relacionadas às operações da biblioteca. 
+bash 
 
-Notificações implementadas: 
+python -m venv venv 
+ 
+source venv/bin/activate 
+ 
 
-    Novo empréstimo realizado. 
+3. Instalar dependências 
 
-    Empréstimos atrasados. 
+bash 
 
-    Confirmação de pagamento. 
+pip install -r requirements.txt 
+ 
 
-    Ausência de empréstimos atrasados na verificação diária. 
+4. Configurar variáveis de ambiente 
 
-As notificações de novos empréstimos são processadas assincronamente pelo Celery. 
+Crie um arquivo .env na raiz do projeto: 
 
-Configuração do Celery 
+env 
 
-O Redis é utilizado como broker de mensagens. 
+SECRET_KEY=your-secret-key 
+DEBUG=True 
+ 
+STRIPE_SECRET_KEY=your-stripe-secret-key 
+STRIPE_SUCCESS_URL=http://localhost:8000/payments/success/ 
+STRIPE_CANCEL_URL=http://localhost:8000/payments/cancel/ 
+ 
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token 
+TELEGRAM_CHAT_ID=your-telegram-chat-id 
+ 
+CELERY_BROKER_URL=redis://localhost:6379/0 
+ 
 
-Inicie o Redis e execute o worker: 
+Configure também o settings.py para carregar SECRET_KEY e DEBUG dessas variáveis, evitando manter credenciais diretamente no código. 
+
+5. Executar migrations 
+
+bash 
+
+python manage.py makemigrations 
+ 
+python manage.py migrate 
+ 
+
+6. Criar superusuário 
+
+bash 
+
+python manage.py createsuperuser 
+ 
+
+7. Iniciar servidor 
+
+bash 
+
+python manage.py runserver 
+ 
+
+A API estará disponível em: 
+
+text 
+
+http://127.0.0.1:8000/ 
+ 
+
+⚡ Celery e Redis 
+
+O projeto utiliza Celery para executar tarefas assíncronas. 
+
+É necessário iniciar o Redis antes dos workers. 
+
+Iniciar worker: 
 
 bash 
 
 celery -A config worker -l info 
  
 
-Para executar o agendador de tarefas: 
+Iniciar Celery Beat: 
 
 bash 
 
 celery -A config beat -l info 
  
 
-A tarefa de verificação de empréstimos atrasados está configurada para executar diariamente às 08:00, utilizando o fuso horário America/Sao_Paulo. 
+O Celery Beat permite agendar verificações periódicas de empréstimos atrasados. 
 
- 
+💳 Integração com Stripe 
 
-📑 Documentação da API 
+A aplicação usa Stripe Checkout para processar pagamentos. 
 
-O projeto utiliza drf-spectacular para gerar a documentação OpenAPI. 
+Fluxo básico: 
 
-Com o servidor em execução, acesse: 
+    O usuário solicita uma sessão de pagamento. 
 
-Documentação 
-	
+    A API cria uma sessão no Stripe. 
 
-Endpoint 
+    O usuário é redirecionado para o checkout. 
 
-Swagger UI 
-	
+    O pagamento é verificado. 
 
-/api/docs/ 
+    O status do pagamento é atualizado. 
 
-ReDoc 
-	
+    Uma notificação é enviada pelo Telegram. 
 
-/api/redoc/ 
-
-OpenAPI Schema 
-	
-
-/api/schema/ 
-
-O Swagger permite visualizar os endpoints, seus parâmetros, respostas e testar as requisições diretamente pela interface. 
-
- 
+Para produção, a confirmação deve utilizar Stripe Webhooks com validação de assinatura. 
 
 🧪 Testes 
 
-O projeto possui testes automatizados utilizando o sistema de testes do Django e o APIClient do Django REST Framework. 
+O projeto possui testes automatizados para verificar as principais funcionalidades da API. 
 
-Para executar todos os testes: 
+Executar todos os testes: 
 
 bash 
 
 python manage.py test 
  
 
-Cenários testados 
+Executar testes individuais: 
 
-Books 
+bash 
 
-    Listagem pública de livros. 
-
-    Cadastro de livros por administradores. 
-
-    Bloqueio de cadastro para usuários comuns. 
-
-    Exclusão de livros por administradores. 
-
-Borrowings 
-
-    Criação de empréstimos com redução automática do estoque. 
-
-    Bloqueio de empréstimos sem estoque. 
-
-    Devolução com restauração do estoque. 
-
-    Impedimento de devolução duplicada. 
-
-    Restrição de acesso aos empréstimos de outros usuários. 
-
-    Acesso administrativo aos empréstimos de todos os usuários. 
-
+python manage.py test users 
+ 
+python manage.py test books 
+ 
+python manage.py test borrowings 
+ 
+python manage.py test payments 
  
 
-🔒 Regras de negócio e segurança 
+Verificar configurações: 
 
-    Autenticação baseada em JWT. 
+bash 
 
-    Controle de permissões por usuário e administrador. 
-
-    Usuários não podem consultar empréstimos de terceiros. 
-
-    Estoque atualizado automaticamente nas operações de empréstimo e devolução. 
-
-    Utilização de transações atômicas para operações críticas. 
-
-    Bloqueio de registros com select_for_update() para reduzir condições de corrida durante alterações no estoque. 
-
-    Validação das datas de empréstimo e devolução. 
-
-    Proteção contra devolução duplicada. 
-
-    Controle de acesso aos pagamentos. 
-
-    Confirmação do pagamento consultando o Stripe. 
-
+python manage.py check 
  
 
-🎯 Objetivos de aprendizado 
+🔒 Segurança e permissões 
 
-Este projeto foi desenvolvido como prática de backend com Django REST Framework, explorando conceitos importantes para construção de APIs profissionais: 
+O projeto utiliza: 
 
-    Arquitetura baseada em aplicações Django. 
+    JWT para autenticação. 
 
-    Modelagem de relacionamentos entre entidades. 
+    IsAuthenticated para endpoints protegidos. 
 
-    Serializers e validações customizadas. 
+    AllowAny para cadastro e endpoints públicos. 
 
-    ViewSets e GenericAPIView. 
+    Permissões específicas para administradores e proprietários. 
 
-    Custom Permissions. 
+    Proteção de operações de empréstimo através de transações atômicas. 
 
-    Autenticação e autorização com JWT. 
+    Variáveis de ambiente para credenciais e configurações sensíveis. 
 
-    Filtros e paginação. 
+🧹 Organização e boas práticas 
 
-    Transações atômicas e concorrência no banco de dados. 
+A arquitetura foi organizada para evitar duplicação de responsabilidades. 
 
-    Integração com APIs externas. 
+Principais decisões: 
 
-    Processamento assíncrono com Celery. 
+    Separação dos domínios em aplicações independentes. 
 
-    Agendamento de tarefas com Celery Beat. 
+    Centralização das regras de negócio em services.py quando necessário. 
 
-    Documentação automática com OpenAPI. 
+    Separação entre views, serializers, models e permissions. 
 
-    Testes automatizados de endpoints e regras de negócio. 
+    Utilização de transações atômicas para operações de estoque e pagamentos. 
 
- 
+    Utilização de select_related para otimização de consultas. 
+
+    Testes automatizados para validar os comportamentos da API. 
+
+O antigo app library foi removido, pois suas responsabilidades foram distribuídas entre books, borrowings e payments. 
 
 👨‍💻 Autor 
 
-Desenvolvido como projeto de prática e evolução em desenvolvimento backend com Python, Django e Django REST Framework. 
-
-Projeto: py-drf-library-pratice 
-
-Objetivo: Construção de uma API REST para gerenciamento de bibliotecas, empréstimos e pagamentos. 
+Desenvolvido como projeto de prática e aprimoramento em Python, Django e Django REST Framework. 
 
  

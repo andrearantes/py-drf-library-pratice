@@ -9,7 +9,7 @@ os.environ.setdefault(
     "library.settings"
 )
 
-app = Celery("library")
+app = Celery("config")
 
 app.config_from_object(
     "django.conf:settings",

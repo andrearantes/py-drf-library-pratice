@@ -4,25 +4,33 @@ from books.models import Book
 
 
 class BorrowingSerializer(serializers.ModelSerializer):
+
     book_title = serializers.CharField(
         source="book.title",
         read_only=True
     )
+
     book_author = serializers.CharField(
         source="book.author",
         read_only=True
     )
+
     user_email = serializers.EmailField(
         source="user.email",
         read_only=True
     )
 
-    is_active = serializers.BooleanField(read_only=True)
+    is_active = serializers.BooleanField(
+        read_only=True
+    )
 
-    is_overdue = serializers.BooleanField(read_only=True)
+    is_overdue = serializers.BooleanField(
+        read_only=True
+    )
 
     class Meta:
         model = Borrowing
+
         fields = [
             "id",
             "user",
@@ -48,22 +56,24 @@ class BorrowingCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Borrowing
+
         fields = [
             "id",
             "book",
             "expected_return_date",
         ]
 
-    def validate(self, attrs):
+        read_only_fields = [
+            "id"
+        ]
 
-        expected_date = attrs["expected_return_date"]
+    def validate_expected_return_date(self, value):
 
         from django.utils import timezone
 
-        if expected_date <= timezone.localdate():
-            raise serializers.ValidationError({
-                "expected_return_date":
+        if value <= timezone.localdate():
+            raise serializers.ValidationError(
                 "The return date must be in the future."
-            })
+            )
 
-        return attrs
+        return value

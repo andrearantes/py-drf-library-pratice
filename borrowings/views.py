@@ -1,20 +1,18 @@
-from django.db import transaction
-from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from books.models import Book
+from rest_framework.exceptions import ValidationError
+from config.permissions import IsOwnerOrAdmin
 from .models import Borrowing
 from .serializers import (
     BorrowingSerializer,
     BorrowingCreateSerializer
 )
-from .permissions import (
-    IsAuthenticatedBorrowing,
-    IsOwnerOrAdmin
+from .services import (
+    create_borrowing,
+    return_borrowing
 )
-from .tasks import notify_new_borrowing
 
 
 class BorrowingViewSet(viewsets.ModelViewSet):
@@ -25,7 +23,7 @@ class BorrowingViewSet(viewsets.ModelViewSet):
     ).all()
 
     permission_classes = [
-        IsAuthenticatedBorrowing,
+        IsAuthenticated,
         IsOwnerOrAdmin
     ]
 
@@ -37,7 +35,9 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         return BorrowingSerializer
 
     def get_queryset(self):
+
         queryset = super().get_queryset()
+
         user = self.request.user
 
         if not user.is_staff:
@@ -47,39 +47,27 @@ class BorrowingViewSet(viewsets.ModelViewSet):
             user_id = self.request.query_params.get("user_id")
 
             if user_id:
-                queryset = queryset.filter(user_id=user_id)
+                queryset = queryset.filter(
+                    user_id=user_id
+                )
 
         is_active = self.request.query_params.get("is_active")
 
         if is_active is not None:
 
-            if is_active.lower() == "true":
-                queryset = queryset.filter(
-                    actual_return_date__isnull=True
-                )
+            if is_active.lower() not in ("true", "false"):
+                raise ValidationError({
+                    "is_active": "Enter true or false."
+                })
 
-            elif is_active.lower() == "false":
-                queryset = queryset.filter(
-                    actual_return_date__isnull=False
+            queryset = queryset.filter(
+                actual_return_date__isnull=(
+                    is_active.lower() == "true"
                 )
+            )
 
         return queryset
 
-    def get_object(self):
-
-        obj = get_object_or_404(
-            self.get_queryset(),
-            pk=self.kwargs["pk"]
-        )
-
-        self.check_object_permissions(
-            self.request,
-            obj
-        )
-
-        return obj
-
-    @transaction.atomic
     def create(self, request, *args, **kwargs):
 
         serializer = self.get_serializer(
@@ -88,32 +76,12 @@ class BorrowingViewSet(viewsets.ModelViewSet):
 
         serializer.is_valid(raise_exception=True)
 
-        book_id = serializer.validated_data["book"].id
-
-        book = Book.objects.select_for_update().get(
-            pk=book_id
-        )
-
-        if book.stock <= 0:
-
-            return Response(
-                {"detail": "Book currently out of stock."},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
-        book.stock -= 1
-        book.save(update_fields=["stock"])
-
-        borrowing = Borrowing.objects.create(
+        borrowing = create_borrowing(
             user=request.user,
-            book=book,
+            book_id=serializer.validated_data["book"].id,
             expected_return_date=serializer.validated_data[
                 "expected_return_date"
             ]
-        )
-
-        transaction.on_commit(
-            lambda: notify_new_borrowing.delay(borrowing.id)
         )
 
         output = BorrowingSerializer(
@@ -131,45 +99,20 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         methods=["post"],
         url_path="return"
     )
-    @transaction.atomic
     def return_book(self, request, pk=None):
 
         borrowing = self.get_object()
 
-        borrowing = Borrowing.objects.select_for_update().get(
-            pk=borrowing.pk
-        )
-
-        if borrowing.actual_return_date is not None:
-
-            return Response(
-                {
-                    "detail": "This loan has already been returned.."
-                },
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
-        book = Book.objects.select_for_update().get(
-            pk=borrowing.book_id
-        )
-
-        borrowing.actual_return_date = timezone.localdate()
-
-        borrowing.save(
-            update_fields=["actual_return_date"]
-        )
-
-        book.stock += 1
-
-        book.save(
-            update_fields=["stock"]
+        borrowing = return_borrowing(
+            borrowing_id=borrowing.id
         )
 
         return Response(
             {
                 "detail": "Book returned successfully.",
                 "borrowing": BorrowingSerializer(
-                    borrowing
+                    borrowing,
+                    context=self.get_serializer_context()
                 ).data
             },
             status=status.HTTP_200_OK

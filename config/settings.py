@@ -46,7 +46,6 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     "users",
-    "library",
     "books",
     "borrowings",
     "payments",

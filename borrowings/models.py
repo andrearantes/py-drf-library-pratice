@@ -36,21 +36,14 @@ class Borrowing(models.Model):
     def clean(self):
 
         if (
-            self.expected_return_date
-            and self.borrow_date
-            and self.expected_return_date <= self.borrow_date
-        ):
-            raise ValidationError(
-                "The scheduled return date must be after the loan date.."
-            )
-
-        if (
             self.actual_return_date
+            and self.borrow_date
             and self.actual_return_date < self.borrow_date
         ):
-            raise ValidationError(
-                "The actual return cannot take place before the loan.."
-            )
+            raise ValidationError({
+                "actual_return_date":
+                    "The actual return cannot take place before the loan date."
+            })
 
     @property
     def is_active(self):
@@ -60,7 +53,7 @@ class Borrowing(models.Model):
     def is_overdue(self):
         return (
             self.is_active
-            and self.expected_return_date <= timezone.localdate()
+            and self.expected_return_date < timezone.localdate()
         )
 
     def __str__(self):
