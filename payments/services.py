@@ -72,11 +72,11 @@ def create_payment_session(*, payment_id):
             "Error creating payment session."
         ) from exc
 
-
 @transaction.atomic
-def confirm_payment(*, session_id):
+def confirm_payment(*, payment_id, session_id):
 
     payment = Payment.objects.select_for_update().get(
+        pk=payment_id,
         session_id=session_id
     )
 
@@ -96,6 +96,12 @@ def confirm_payment(*, session_id):
     if session.payment_status != "paid":
         raise ValidationError(
             "Payment not yet confirmed."
+        )
+
+    # Verify that the Stripe session belongs to this payment.
+    if session.metadata.get("payment_id") != str(payment.id):
+        raise ValidationError(
+            "Payment session does not match the payment."
         )
 
     payment.status = Payment.PaymentStatus.PAID
